@@ -1,0 +1,35 @@
+{
+  "page": "DevCopilot 首页",
+  "viewport": null,
+  "measurementStatus": "source-css-only; screenshot QA pending",
+  "modules": [
+    { "id": "header", "name": "Header", "role": "navigation", "bbox": null, "sourceIds": ["public/devcopilot-logo-full.png"], "confidence": 1, "reusable": false },
+    { "id": "grid", "name": "DeepSeekGrid", "role": "background", "bbox": null, "sourceIds": ["DeepSeek:49107", "DeepSeek:38161"], "confidence": 1, "reusable": true },
+    { "id": "composer", "name": "TraeHomeComposer", "role": "form", "bbox": null, "sourceIds": ["TRAE:messageInputContainer", "TRAE:1402.60a8cb47.css", "TRAE:main.c0f50a40.css"], "confidence": 1, "reusable": true, "variants": ["empty", "filled", "focused", "disabled-controls"] },
+    { "id": "chips", "name": "ExampleChips", "role": "suggestions", "bbox": null, "sourceIds": ["TRAE:chip-UtLbiS"], "confidence": 1, "reusable": true, "instanceCount": 4, "variants": ["default", "hover", "keyboard-focus"] }
+  ],
+  "needsReview": [],
+  "proofreadStructure": {
+    "pageStructure": [
+      { "id": "P1", "level": "页面", "name": "HomeLanding", "yRange": null },
+      { "id": "M1", "level": "模块", "name": "Header", "moduleId": "header", "yRange": null },
+      { "id": "M2", "level": "模块", "name": "Main", "yRange": null },
+      { "id": "C1", "level": "容器/卡片", "name": "TraeHomeComposer", "moduleId": "composer", "yRange": null },
+      { "id": "A1", "level": "原子", "name": "编辑区/工具按钮/发送/底座", "moduleId": "composer", "yRange": null },
+      { "id": "C2", "level": "容器/卡片", "name": "ExampleChips × 4", "moduleId": "chips", "yRange": null },
+      { "id": "A2", "level": "原子", "name": "SVG/文字/默认与悬停状态", "moduleId": "chips", "yRange": null }
+    ],
+    "containerChecklist": [
+      { "type": "页面背景", "present": true, "moduleIds": ["grid"] },
+      { "type": "顶部栏", "present": true, "moduleIds": ["header"] },
+      { "type": "卡片/列表项", "present": true, "moduleIds": ["chips"] },
+      { "type": "Banner/媒体区", "present": false, "moduleIds": [] },
+      { "type": "Tab/筛选/按钮组", "present": true, "moduleIds": ["chips"] },
+      { "type": "表单/输入框", "present": true, "moduleIds": ["composer"] },
+      { "type": "弹窗/浮层/抽屉/Toast", "present": false, "moduleIds": [] },
+      { "type": "底部CTA/底栏", "present": false, "moduleIds": [] },
+      { "type": "数据/价格模块", "present": false, "moduleIds": [] },
+      { "type": "重复列表", "present": true, "moduleIds": ["chips"], "instanceCount": 4 }
+    ]
+  }
+}

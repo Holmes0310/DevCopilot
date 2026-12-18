@@ -1,0 +1,29 @@
+services:
+  devcopilot:
+    container_name: devcopilot-web
+    build:
+      context: ..
+      dockerfile: deploy/app.Dockerfile
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - ../.env.production
+    environment:
+      HOSTNAME: 127.0.0.1
+      PORT: 3002
+      SANDBOX_BACKEND: docker
+      DOCKER_SANDBOX_IMAGE: devcopilot-sandbox:local
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "${DOCKER_GID}"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3002/api/config').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))
+      interval: 20s
+      timeout: 5s
+      retries: 6
+      start_period: 30s

@@ -1,0 +1,209 @@
+{
+  "page": "DevCopilot 三栏工作台改版前置检查",
+  "status": "assessment-only",
+  "sources": {
+    "assets": "/Users/huwenjie/Downloads/www.miaoda.cn-assets 2/",
+    "logos": "/Users/huwenjie/Desktop/用所选项目新建的文件夹.zip"
+  },
+  "designIssues": [
+    {
+      "type": "missing-collapsed-screenshot",
+      "severity": "warning",
+      "detail": "所附图四实际为现有页横栏标注；折叠状态可依据素材中的 data-state=collapsed 样式还原。"
+    },
+    {
+      "type": "compiled-code",
+      "severity": "warning",
+      "detail": "素材包含保存的 HTML、编译 JS、CSS 和图标，不是独立 React 组件源码。"
+    }
+  ],
+  "modules": [
+    {
+      "id": "navigation",
+      "name": "品牌与导航侧栏",
+      "component": "TaskSidebar",
+      "region": "left",
+      "layout": "vertical",
+      "confidence": 0.98,
+      "reusable": true,
+      "variants": [
+        "expanded",
+        "collapsed"
+      ],
+      "children": [
+        "BrandLogo",
+        "CollapseToggle",
+        "SpaceSelector",
+        "NavItemList"
+      ]
+    },
+    {
+      "id": "conversation",
+      "name": "对话区域",
+      "component": "ConversationPane",
+      "region": "center",
+      "layout": "vertical",
+      "confidence": 0.97,
+      "reusable": false,
+      "children": [
+        "ConversationHeader",
+        "AgentLog",
+        "Composer",
+        "ProviderPicker"
+      ]
+    },
+    {
+      "id": "workspace",
+      "name": "计划文件预览",
+      "component": "Workspace",
+      "region": "right",
+      "layout": "vertical",
+      "confidence": 0.99,
+      "reusable": true,
+      "children": [
+        "Tabs",
+        "PlanView",
+        "FilesView",
+        "PreviewView"
+      ]
+    }
+  ],
+  "logoAssets": [
+    {
+      "file": "Group 6911.png",
+      "usage": "展开组合标志",
+      "size": [
+        561,
+        94
+      ]
+    },
+    {
+      "file": "Vector.png",
+      "usage": "折叠图形标志",
+      "size": [
+        84,
+        90
+      ]
+    },
+    {
+      "file": "DevCopilot.png",
+      "usage": "独立文字标志",
+      "size": [
+        432,
+        86
+      ]
+    }
+  ],
+  "implementationOrder": [
+    "左栏的展开与折叠、品牌素材、导航条目",
+    "取消跨列全局页头，保留三栏拖动",
+    "将模型选择和已有配置入口放入对话区域",
+    "检查历史记录、工具确认、生成流、文件和预览"
+  ],
+  "needsReview": [
+    {
+      "reason": "秒哒导航目标依赖其业务后台，素材不会提供这些服务。",
+      "question": "导航外观可直接复用；实际菜单页面分后续任务实现。"
+    }
+  ],
+  "proofreadStructure": {
+    "pageStructure": [
+      {
+        "id": "P1",
+        "level": "页面",
+        "name": "三栏工作台",
+        "yRange": "满视口",
+        "moduleId": null
+      },
+      {
+        "id": "M1",
+        "level": "模块",
+        "name": "左栏",
+        "yRange": "满高",
+        "moduleId": "navigation"
+      },
+      {
+        "id": "C1",
+        "level": "容器/卡片",
+        "name": "导航列表项",
+        "yRange": "左栏内",
+        "moduleId": "navigation"
+      },
+      {
+        "id": "A1",
+        "level": "原子",
+        "name": "图标、标签、NEW 徽标",
+        "yRange": "导航项内",
+        "moduleId": "navigation"
+      }
+    ],
+    "containerChecklist": [
+      {
+        "type": "页面背景",
+        "present": true,
+        "moduleIds": [
+          "navigation",
+          "conversation",
+          "workspace"
+        ]
+      },
+      {
+        "type": "顶部栏",
+        "present": false,
+        "moduleIds": []
+      },
+      {
+        "type": "卡片/列表项",
+        "present": true,
+        "moduleIds": [
+          "navigation"
+        ]
+      },
+      {
+        "type": "Banner/媒体区",
+        "present": false,
+        "moduleIds": []
+      },
+      {
+        "type": "Tab/筛选/按钮组",
+        "present": true,
+        "moduleIds": [
+          "workspace"
+        ]
+      },
+      {
+        "type": "输入/表单区",
+        "present": true,
+        "moduleIds": [
+          "conversation"
+        ]
+      },
+      {
+        "type": "浮层/弹窗",
+        "present": true,
+        "moduleIds": [
+          "conversation"
+        ]
+      },
+      {
+        "type": "底部操作区",
+        "present": true,
+        "moduleIds": [
+          "conversation"
+        ]
+      },
+      {
+        "type": "侧边栏",
+        "present": true,
+        "moduleIds": [
+          "navigation"
+        ]
+      },
+      {
+        "type": "装饰/背景层",
+        "present": false,
+        "moduleIds": []
+      }
+    ]
+  }
+}

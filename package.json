@@ -1,0 +1,65 @@
+{
+  "name": "autonomous-coding-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Autonomous coding agent that clones a repo, plans a task, and implements it inside an isolated cloud sandbox, with a streaming Next.js frontend.",
+  "license": "MIT",
+  "author": "Ruslan Strazhnyk (QualityMax)",
+  "homepage": "https://github.com/Quality-Max/autonomous-coding-agent#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Quality-Max/autonomous-coding-agent.git"
+  },
+  "keywords": [
+    "ai-agent",
+    "coding-agent",
+    "autonomous-agent",
+    "cloud-sandbox",
+    "nextjs",
+    "vercel-ai-sdk",
+    "llm",
+    "streaming"
+  ],
+  "scripts": {
+    "sandbox:build": "docker build --target coding -t devcopilot-sandbox:local -f docker/sandbox.Dockerfile .",
+    "sandbox:build-browser": "docker build --target browser -t devcopilot-sandbox:local -f docker/sandbox.Dockerfile .",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@ai-sdk/mcp": "^1.0.45",
+    "@ai-sdk/openai": "^3.0.67",
+    "@ai-sdk/react": "^3.0.195",
+    "@e2b/desktop": "^2.2.3",
+    "@paper-design/shaders-react": "0.0.82",
+    "ai": "^6.0.193",
+    "antd": "5.29.3",
+    "e2b": "^2.27.0",
+    "next": "16.2.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "three": "0.187.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "fake-indexeddb": "^6.2.7",
+    "jsdom": "31.0.0",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "3.2.4"
+  }
+}

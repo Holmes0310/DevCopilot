@@ -1,0 +1,41 @@
+{
+  "page": "DevCopilot 三栏工作台",
+  "viewport": {"width": 1996, "height": 1248},
+  "coordinateSource": "截图视觉近似，非设计节点坐标",
+  "designIssues": [{"type":"missing-interaction-states","severity":"warning","detail":"补齐拖拽、窄屏和任务切换状态"}],
+  "modules": [
+    {"id":"header","name":"Header","role":"navigation","bbox":{"x":238,"y":0,"width":1087,"height":48},"sourceIds":["visual-header"],"confidence":0.95,"reusable":false},
+    {"id":"navigation","name":"TaskSidebar","role":"complementary","bbox":{"x":0,"y":0,"width":238,"height":1248},"sourceIds":["visual-sidebar"],"confidence":0.98,"reusable":false},
+    {"id":"task-list","name":"TaskList","role":"list","bbox":{"x":14,"y":180,"width":210,"height":273},"sourceIds":["visual-tasks"],"confidence":0.96,"reusable":false},
+    {"id":"task-card","name":"TaskButton","role":"list-item","bbox":{"x":14,"y":210,"width":210,"height":76},"sourceIds":["visual-task-1","visual-task-2","visual-task-3"],"confidence":0.95,"reusable":true,"instanceCount":3},
+    {"id":"chat","name":"Conversation","role":"main","bbox":{"x":238,"y":48,"width":1087,"height":1047},"sourceIds":["visual-conversation"],"confidence":0.98,"reusable":false},
+    {"id":"composer","name":"Composer","role":"form","bbox":{"x":329,"y":1095,"width":902,"height":130},"sourceIds":["visual-input"],"confidence":0.98,"reusable":false},
+    {"id":"output","name":"Workspace","role":"region","bbox":{"x":1325,"y":0,"width":671,"height":1248},"sourceIds":["visual-workspace"],"confidence":0.98,"reusable":false},
+    {"id":"divider","name":"ResizeHandle","role":"separator","bbox":{"x":1321,"y":0,"width":8,"height":1248},"sourceIds":["visual-divider-1","visual-divider-2"],"confidence":0.9,"reusable":true,"instanceCount":2}
+  ],
+  "needsReview": [],
+  "outOfScopeUnknowns": ["原站插件市场、账户、设置与扩展工具的行为"],
+  "proofreadStructure": {
+    "pageStructure": [
+      {"id":"P1","level":"页面","name":"WorkbenchPage","yRange":"0–1248","moduleId":null},
+      {"id":"M1","level":"模块","name":"Header","yRange":"0–48","moduleId":"header"},
+      {"id":"M2","level":"模块","name":"TaskSidebar","yRange":"0–1248","moduleId":"navigation"},
+      {"id":"C1","level":"容器/卡片","name":"TaskButton × 实际任务数","yRange":"210–453","moduleId":"task-card"},
+      {"id":"M3","level":"模块","name":"Conversation / Composer","yRange":"48–1248","moduleId":"chat"},
+      {"id":"M4","level":"模块","name":"Workspace","yRange":"0–1248","moduleId":"output"},
+      {"id":"A1","level":"原子","name":"标题、图标、分隔线、拖拽手柄、按钮、状态文字","yRange":"各模块内","moduleId":"divider"}
+    ],
+    "containerChecklist": [
+      {"type":"页面背景","present":true,"moduleIds":["navigation","chat","output"]},
+      {"type":"顶部栏","present":true,"moduleIds":["header"]},
+      {"type":"卡片/列表项","present":true,"moduleIds":["task-card"]},
+      {"type":"Banner/媒体区","present":false,"moduleIds":[]},
+      {"type":"Tab/筛选/按钮组","present":true,"moduleIds":["output","task-list"]},
+      {"type":"表单/输入框","present":true,"moduleIds":["composer","task-list"]},
+      {"type":"弹窗/浮层/抽屉/Toast","present":true,"moduleIds":["navigation"]},
+      {"type":"底部CTA/底栏","present":true,"moduleIds":["composer"]},
+      {"type":"数据/价格模块","present":false,"moduleIds":[]},
+      {"type":"重复列表","present":true,"moduleIds":["task-card"]}
+    ]
+  }
+}
